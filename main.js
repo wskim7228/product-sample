@@ -61,6 +61,21 @@ class LottoBall extends HTMLElement {
 customElements.define('lotto-ball', LottoBall);
 
 
+// 테마 전환 로직
+const themeToggle = document.getElementById('theme-toggle');
+const body = document.body;
+
+themeToggle.addEventListener('click', () => {
+    const currentTheme = body.getAttribute('data-theme');
+    if (currentTheme === 'dark') {
+        body.removeAttribute('data-theme');
+        themeToggle.textContent = '다크 모드';
+    } else {
+        body.setAttribute('data-theme', 'dark');
+        themeToggle.textContent = '라이트 모드';
+    }
+});
+
 document.getElementById('generate-btn').addEventListener('click', () => {
     const lottoBallsContainer = document.querySelector('.lotto-balls');
     lottoBallsContainer.innerHTML = '';
@@ -72,7 +87,7 @@ document.getElementById('generate-btn').addEventListener('click', () => {
             const lottoBall = document.createElement('lotto-ball');
             lottoBall.setAttribute('number', number);
             lottoBallsContainer.appendChild(lottoBall);
-        }, index * 300);
+        }, index * 200);
     });
 });
 
@@ -81,5 +96,5 @@ function generateNumbers() {
     while (numbers.size < 6) {
         numbers.add(Math.floor(Math.random() * 45) + 1);
     }
-    return Array.from(numbers);
+    return Array.from(numbers).sort((a, b) => a - b);
 }
