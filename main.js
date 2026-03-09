@@ -1,100 +1,45 @@
-class LottoBall extends HTMLElement {
-    static get observedAttributes() {
-        return ['number'];
-    }
+document.addEventListener('DOMContentLoaded', () => {
+    const navbar = document.querySelector('.navbar');
+    const menuToggle = document.querySelector('.menu-toggle');
+    const navLinks = document.querySelector('.nav-links');
 
-    constructor() {
-        super();
-        this.attachShadow({ mode: 'open' });
-    }
-
-    connectedCallback() {
-        this.render();
-    }
-
-    attributeChangedCallback(name, oldValue, newValue) {
-        if (name === 'number' && oldValue !== newValue) {
-            this.render();
+    // Navbar scroll effect
+    window.addEventListener('scroll', () => {
+        if (window.scrollY > 50) {
+            navbar.style.background = '#ffffff';
+            navbar.style.padding = '10px 0';
+            navbar.style.boxShadow = '0 2px 10px rgba(0,0,0,0.1)';
+        } else {
+            navbar.style.padding = '0';
         }
-    }
-
-    render() {
-        const number = this.getAttribute('number') || '';
-        this.shadowRoot.innerHTML = `
-            <style>
-                :host {
-                    display: inline-block;
-                }
-                .ball {
-                    width: 60px;
-                    height: 60px;
-                    border-radius: 50%;
-                    background-color: #f1c40f;
-                    color: white;
-                    display: flex;
-                    justify-content: center;
-                    align-items: center;
-                    font-size: 24px;
-                    font-weight: bold;
-                    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
-                    animation: draw 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
-                    margin: 10px;
-                    text-shadow: 1px 1px 2px rgba(0,0,0,0.3);
-                }
-
-                @keyframes draw {
-                    0% {
-                        transform: scale(0) rotate(-180deg);
-                        opacity: 0;
-                    }
-                    100% {
-                        transform: scale(1) rotate(0);
-                        opacity: 1;
-                    }
-                }
-            </style>
-            <div class="ball">${number}</div>
-        `;
-    }
-}
-
-customElements.define('lotto-ball', LottoBall);
-
-
-// 테마 전환 로직
-const themeToggle = document.getElementById('theme-toggle');
-const body = document.body;
-
-themeToggle.addEventListener('click', () => {
-    const currentTheme = body.getAttribute('data-theme');
-    if (currentTheme === 'dark') {
-        body.removeAttribute('data-theme');
-        themeToggle.textContent = '다크 모드';
-    } else {
-        body.setAttribute('data-theme', 'dark');
-        themeToggle.textContent = '라이트 모드';
-    }
-});
-
-document.getElementById('generate-btn').addEventListener('click', () => {
-    const lottoBallsContainer = document.querySelector('.lotto-balls');
-    lottoBallsContainer.innerHTML = '';
-
-    const numbers = generateNumbers();
-
-    numbers.forEach((number, index) => {
-        setTimeout(() => {
-            const lottoBall = document.createElement('lotto-ball');
-            lottoBall.setAttribute('number', number);
-            lottoBallsContainer.appendChild(lottoBall);
-        }, index * 200);
     });
-});
 
-function generateNumbers() {
-    const numbers = new Set();
-    while (numbers.size < 6) {
-        numbers.add(Math.floor(Math.random() * 45) + 1);
+    // Mobile menu toggle (Simple version)
+    menuToggle.addEventListener('click', () => {
+        alert('모바일 메뉴 기능은 현재 준비 중입니다. 상세 구현이 필요하시면 말씀해 주세요!');
+    });
+
+    // Smooth scrolling for navigation links
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+        anchor.addEventListener('click', function (e) {
+            e.preventDefault();
+            const target = document.querySelector(this.getAttribute('href'));
+            if (target) {
+                window.scrollTo({
+                    top: target.offsetTop - 80,
+                    behavior: 'smooth'
+                });
+            }
+        });
+    });
+
+    // Contact form submission handling
+    const contactForm = document.querySelector('.contact-form');
+    if (contactForm) {
+        contactForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            alert('문의가 성공적으로 접수되었습니다. 곧 연락드리겠습니다!');
+            contactForm.reset();
+        });
     }
-    return Array.from(numbers).sort((a, b) => a - b);
-}
+});

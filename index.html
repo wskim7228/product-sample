@@ -3,17 +3,125 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>로또 번호 생성기</title>
+    <title>GW Laser Korea | 글로벌 고휘도 파이버 레이저 선도 기업</title>
     <link rel="stylesheet" href="style.css">
+    <!-- Font Awesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
 </head>
 <body>
-    <div class="container">
-        <button id="theme-toggle" class="theme-toggle">다크 모드</button>
-        <h1>로또 번호 생성기</h1>
-        <div class="lotto-balls">
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="container">
+            <div class="logo">
+                <a href="#">GW LASER <span>KOREA</span></a>
+            </div>
+            <ul class="nav-links">
+                <li><a href="#home">홈</a></li>
+                <li><a href="#products">제품 센터</a></li>
+                <li><a href="#solutions">솔루션</a></li>
+                <li><a href="#technology">기술 소개</a></li>
+                <li><a href="#about">회사 소개</a></li>
+                <li><a href="#contact" class="btn-contact">문의하기</a></li>
+            </ul>
+            <div class="menu-toggle">
+                <i class="fas fa-bars"></i>
+            </div>
         </div>
-        <button id="generate-btn">번호 생성</button>
-    </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <h1>글로벌 고휘도 파이버 레이저<br><span>기술의 혁신, GW Laser</span></h1>
+                <p>혁신적인 에너지 솔루션으로 제조 산업의 미래를 선도합니다.</p>
+                <div class="hero-btns">
+                    <a href="#products" class="btn primary">제품 보기</a>
+                    <a href="#contact" class="btn secondary">상담 신청</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Key Products -->
+    <section id="products" class="products">
+        <div class="container">
+            <h2 class="section-title">주요 제품군</h2>
+            <div class="product-grid">
+                <div class="product-card">
+                    <div class="product-icon"><i class="fas fa-bolt"></i></div>
+                    <h3>고휘도 파이버 레이저</h3>
+                    <p>GW Laser의 핵심 기술이 집약된 고성능 파이버 레이저 소스입니다.</p>
+                    <a href="#" class="read-more">자세히 보기 <i class="fas fa-arrow-right"></i></a>
+                </div>
+                <div class="product-card">
+                    <div class="product-icon"><i class="fas fa-hand-sparkles"></i></div>
+                    <h3>핸드헬드 레이저 용접기</h3>
+                    <p>공랭식 기술을 적용한 초경량, 고성능 LW 시리즈 용접 솔루션입니다.</p>
+                    <a href="#" class="read-more">자세히 보기 <i class="fas fa-arrow-right"></i></a>
+                </div>
+                <div class="product-card">
+                    <div class="product-icon"><i class="fas fa-industry"></i></div>
+                    <h3>산업용 절단/용접 솔루션</h3>
+                    <p>다양한 금속 가공 환경에 최적화된 지능형 레이저 장비입니다.</p>
+                    <a href="#" class="read-more">자세히 보기 <i class="fas fa-arrow-right"></i></a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Technology & Strength -->
+    <section id="technology" class="technology">
+        <div class="container">
+            <div class="tech-wrapper">
+                <div class="tech-image">
+                    <div class="tech-placeholder">GW TECH</div>
+                </div>
+                <div class="tech-info">
+                    <h2 class="section-title left">GW Laser만의 독보적 기술</h2>
+                    <ul>
+                        <li><i class="fas fa-check-circle"></i> <strong>고휘도 기술:</strong> 에너지 효율을 극대화한 정밀 가공 가능</li>
+                        <li><i class="fas fa-check-circle"></i> <strong>공랭식 냉각:</strong> 유지보수가 간편하고 에너지 소비 절감</li>
+                        <li><i class="fas fa-check-circle"></i> <strong>지능형 제어:</strong> 실시간 모니터링 및 자동 최적화 시스템</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="contact">
+        <div class="container">
+            <h2 class="section-title">한국 지사 문의하기</h2>
+            <div class="contact-wrapper">
+                <form class="contact-form">
+                    <input type="text" placeholder="성함/업체명" required>
+                    <input type="email" placeholder="이메일 주소" required>
+                    <input type="tel" placeholder="연락처" required>
+                    <textarea placeholder="문의 내용을 입력해 주세요." rows="5" required></textarea>
+                    <button type="submit" class="btn primary full">상담 요청하기</button>
+                </form>
+                <div class="contact-info">
+                    <h3>GW Laser Korea Office</h3>
+                    <p><i class="fas fa-map-marker-alt"></i> 대한민국 경기도 (상세 주소 예정)</p>
+                    <p><i class="fas fa-phone"></i> 대표번호: 02-XXX-XXXX</p>
+                    <p><i class="fas fa-envelope"></i> 이메일: info@gwlaser.kr</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-linkedin"></i></a>
+                        <a href="#"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <p>&copy; 2024 GW Laser Korea. All Rights Reserved.</p>
+        </div>
+    </footer>
+
     <script src="main.js"></script>
 </body>
 </html>
